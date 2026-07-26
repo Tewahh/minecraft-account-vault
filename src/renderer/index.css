@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-base-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* Frameless window: the titlebar opts back in per-element with -webkit-app-region: no-drag */
+  .app-drag {
+    -webkit-app-region: drag;
+  }
+  .app-no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: theme("colors.base.elevated");
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px theme("colors.base.DEFAULT"), 0 0 0 4px theme("colors.emerald.DEFAULT");
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-base-surface/80 backdrop-blur-xs border border-base-border shadow-panel;
+  }
+}

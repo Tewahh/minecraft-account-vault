@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-electron/
+release/
+
+# Never commit real vault data
+*.db
+*.db-shm
+*.db-wal
+vault.manifest.json
+
+.DS_Store
